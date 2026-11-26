@@ -1,0 +1,8 @@
+# Tested with Python 3.11.9 and these versions. Newer versions should work, but
+# other NumPy/SciPy versions may give slightly different random numbers.
+streamlit==1.53.1
+numpy==1.26.4
+pandas==2.3.1
+scipy==1.10.1
+matplotlib==3.10.3
+graphviz==0.20.3   # only used by components/spn_visualization.py

@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="demo_manufacturing_line_v3" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Two-Machine Manufacturing Line SPN</text>
+    </name>
+
+    <page id="page1">
+
+      <!-- ===================== Places ===================== -->
+
+      <!-- Input -->
+      <place id="p1">
+        <name><text>Raw part buffer</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <!-- Machine 1 states -->
+      <place id="p2">
+        <name><text>Machine 1 standby</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+
+      <place id="p3">
+        <name><text>Machine 1 processing</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <place id="p4">
+        <name><text>Machine 1 down</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <!-- Intermediate buffer -->
+      <place id="p5">
+        <name><text>Intermediate buffer</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <!-- Machine 2 states -->
+      <place id="p6">
+        <name><text>Machine 2 standby</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+
+      <place id="p7">
+        <name><text>Machine 2 processing</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <place id="p8">
+        <name><text>Machine 2 down</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <!-- Shared technician resource -->
+      <place id="p9">
+        <name><text>Technician available</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+
+      <place id="p10">
+        <name><text>Technician repairing Machine 1</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <place id="p11">
+        <name><text>Technician repairing Machine 2</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <!-- Output -->
+      <place id="p12">
+        <name><text>Finished products</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+
+      <!-- ===================== Transitions ===================== -->
+
+      <!-- Part arrival -->
+      <transition id="T1" type="T">
+        <name><text>Part arrival</text></name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <!-- PySPN: a=loc=0.0, b=scale=mean interarrival time -->
+            <a>0.0</a>
+            <b>1.5</b>
+            <c>0.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+      <!-- Machine 1 production -->
+      <transition id="T2" type="I">
+        <name><text>Start Machine 1 processing</text></name>
+        <weight>1.0</weight>
+      </transition>
+
+      <transition id="T3" type="T">
+        <name><text>Machine 1 processing completes</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <!-- min=1.0, mode=1.7, max=3.0 → shape=(1.7-1.0)/(3.0-1.0)=0.35 -->
+            <a>0.35</a>
+            <b>1.0</b>
+            <c>2.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+      <!-- Machine 1 failure fires from Machine 1 processing -->
+      <transition id="T4" type="T">
+        <name><text>Machine 1 failure</text></name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <!-- PySPN: a=loc=0.0, b=scale=mean time to failure -->
+            <a>0.0</a>
+            <b>48.0</b>
+            <c>0.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+      <transition id="T5" type="I">
+        <name><text>Start repair Machine 1</text></name>
+        <weight>1.0</weight>
+      </transition>
+
+      <transition id="T6" type="T">
+        <name><text>Repair Machine 1 completes</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <!-- min=2.0, mode=4.0, max=8.0 → shape=(4.0-2.0)/(8.0-2.0)=0.33 -->
+            <a>0.33</a>
+            <b>2.0</b>
+            <c>6.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+      <!-- Machine 2 production -->
+      <transition id="T7" type="I">
+        <name><text>Start Machine 2 processing</text></name>
+        <weight>1.0</weight>
+      </transition>
+
+      <transition id="T8" type="T">
+        <name><text>Machine 2 processing completes</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <!-- min=1.0, mode=1.8, max=3.0 → shape=(1.8-1.0)/(3.0-1.0)=0.40 -->
+            <a>0.40</a>
+            <b>1.0</b>
+            <c>2.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+      <!-- Machine 2 failure fires from Machine 2 processing -->
+      <transition id="T9" type="T">
+        <name><text>Machine 2 failure</text></name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <!-- PySPN: a=loc=0.0, b=scale=mean time to failure -->
+            <a>0.0</a>
+            <b>60.0</b>
+            <c>0.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+      <transition id="T10" type="I">
+        <name><text>Start repair Machine 2</text></name>
+        <weight>1.0</weight>
+      </transition>
+
+      <transition id="T11" type="T">
+        <name><text>Repair Machine 2 completes</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <!-- min=3.0, mode=5.0, max=10.0 → shape=(5.0-3.0)/(10.0-3.0)=0.29 -->
+            <a>0.29</a>
+            <b>3.0</b>
+            <c>7.0</c>
+          </parameters>
+        </distribution>
+      </transition>
+
+
+      <!-- ===================== Arcs ===================== -->
+
+      <!-- Part arrival -->
+      <arc id="a1" source="T1" target="p1" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Start Machine 1 processing -->
+      <arc id="a2" source="p1" target="T2" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a3" source="p2" target="T2" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a4" source="T2" target="p3" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Machine 1 processing completes -->
+      <arc id="a5" source="p3" target="T3" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a6" source="T3" target="p2" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a7" source="T3" target="p5" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Machine 1 failure from processing -->
+      <arc id="a8" source="p3" target="T4" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a9" source="T4" target="p4" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Start repair Machine 1 -->
+      <arc id="a10" source="p4" target="T5" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a11" source="p9" target="T5" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a12" source="T5" target="p10" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Repair Machine 1 completes -->
+      <arc id="a13" source="p10" target="T6" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a14" source="T6" target="p2" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a15" source="T6" target="p9" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Start Machine 2 processing -->
+      <arc id="a16" source="p5" target="T7" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a17" source="p6" target="T7" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a18" source="T7" target="p7" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Machine 2 processing completes -->
+      <arc id="a19" source="p7" target="T8" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a20" source="T8" target="p6" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a21" source="T8" target="p12" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Machine 2 failure from processing -->
+      <arc id="a22" source="p7" target="T9" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a23" source="T9" target="p8" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Start repair Machine 2 -->
+      <arc id="a24" source="p8" target="T10" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a25" source="p9" target="T10" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a26" source="T10" target="p11" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <!-- Repair Machine 2 completes -->
+      <arc id="a27" source="p11" target="T11" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a28" source="T11" target="p6" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+      <arc id="a29" source="T11" target="p9" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+
+    </page>
+  </net>
+</pnml>

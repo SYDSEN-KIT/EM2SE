@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="net_m1_m2_assembly_maintenance_demo" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>M1_M2_ASM_maintenance_decision_support_demo</text>
+    </name>
+    <toolspecific tool="PySPN-DT-Experiment-Generator" version="1.0">
+      <description>Manufacturing line demo PNML: two machines produce Part A and Part B, assembly consumes both, failures and repairs share a TECH resource, and optional PM can be enabled by setting PM_CTRL initial marking to 1.</description>
+      <decisionVariables>
+        <variable name="n_tech" kind="initial_marking" target_place_label="TECH" alternatives="1,2" description="Number of repair technicians available at the start of the simulation."/>
+        <variable name="pm_enabled" kind="initial_marking" target_place_label="PM_CTRL" alternatives="0,1" description="Preventive maintenance disabled/enabled. Baseline is disabled with PM_CTRL=0."/>
+        <variable name="repair_dispatch_rule" kind="transition_weight_policy" target_transition_labels="START_REPAIR_ASM,START_REPAIR_M2,START_REPAIR_M1" alternatives="FAIR,ASM_FIRST,M2_FIRST" description="Repair-dispatch rule can be represented by changing immediate-transition weights or priorities."/>
+      </decisionVariables>
+      <kpiHints>
+        <kpi name="finished_units" source_place_label="FINISHED" direction="maximize" description="Final token count in FINISHED."/>
+        <kpi name="throughput" source_place_label="FINISHED" direction="maximize" description="Finished units divided by simulation horizon."/>
+        <kpi name="downtime_M1_h" source_place_label="M1_DOWN" direction="minimize" description="Time integral of tokens in M1_DOWN."/>
+        <kpi name="downtime_M2_h" source_place_label="M2_DOWN" direction="minimize" description="Time integral of tokens in M2_DOWN."/>
+        <kpi name="downtime_ASM_h" source_place_label="ASM_DOWN" direction="minimize" description="Time integral of tokens in ASM_DOWN."/>
+        <kpi name="tech_busy_h" source_place_label="TECH" direction="minimize" description="Resource busy time inferred from missing TECH tokens or repair/PM busy places."/>
+        <kpi name="wip_part_a" source_place_label="PART_A_BUFFER" direction="minimize" description="Remaining Part A buffer at horizon."/>
+        <kpi name="wip_part_b" source_place_label="PART_B_BUFFER" direction="minimize" description="Remaining Part B buffer at horizon."/>
+      </kpiHints>
+    </toolspecific>
+    <page id="page_main">
+      <place id="p_source_ctrl" role="source_control">
+        <name>
+          <text>SOURCE_CTRL</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_raw_a" role="input_buffer">
+        <name>
+          <text>RAW_A</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_raw_b" role="input_buffer">
+        <name>
+          <text>RAW_B</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m1_up" role="asset_available">
+        <name>
+          <text>M1_UP</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_m1_busy" role="asset_busy">
+        <name>
+          <text>M1_BUSY</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_part_a_buffer" role="buffer">
+        <name>
+          <text>PART_A_BUFFER</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m1_down" role="failure_state">
+        <name>
+          <text>M1_DOWN</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m1_repairing" role="repair_busy">
+        <name>
+          <text>M1_REPAIRING</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m1_pm_request" role="pm_request">
+        <name>
+          <text>M1_PM_REQUEST</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m1_pm_busy" role="pm_busy">
+        <name>
+          <text>M1_PM_BUSY</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m2_up" role="asset_available">
+        <name>
+          <text>M2_UP</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_m2_busy" role="asset_busy">
+        <name>
+          <text>M2_BUSY</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_part_b_buffer" role="buffer">
+        <name>
+          <text>PART_B_BUFFER</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m2_down" role="failure_state">
+        <name>
+          <text>M2_DOWN</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m2_repairing" role="repair_busy">
+        <name>
+          <text>M2_REPAIRING</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m2_pm_request" role="pm_request">
+        <name>
+          <text>M2_PM_REQUEST</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_m2_pm_busy" role="pm_busy">
+        <name>
+          <text>M2_PM_BUSY</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_asm_up" role="asset_available">
+        <name>
+          <text>ASM_UP</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_asm_busy" role="asset_busy">
+        <name>
+          <text>ASM_BUSY</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_asm_down" role="failure_state">
+        <name>
+          <text>ASM_DOWN</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_asm_repairing" role="repair_busy">
+        <name>
+          <text>ASM_REPAIRING</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_asm_pm_request" role="pm_request">
+        <name>
+          <text>ASM_PM_REQUEST</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_asm_pm_busy" role="pm_busy">
+        <name>
+          <text>ASM_PM_BUSY</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_tech" role="resource">
+        <name>
+          <text>TECH</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_finished" role="output">
+        <name>
+          <text>FINISHED</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_pm_ctrl" role="pm_control">
+        <name>
+          <text>PM_CTRL</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_pm_due" role="pm_due">
+        <name>
+          <text>PM_DUE</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <transition id="t_order_arrival" type="T" t_type="T" role="arrival" distribution="expon" a="0.0" b="2.0" mean="2.0" scale="2.0">
+        <name>
+          <text>ORDER_ARRIVAL</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="2.0"/>
+            <parameter name="mean" value="2.0"/>
+            <parameter name="scale" value="2.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_m1" type="I" t_type="I" role="start_processing" weight="1.0">
+        <name>
+          <text>START_PROCESS_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_process_m1" type="T" t_type="T" role="processing" distribution="expon" a="0.0" b="5.0" mean="5.0" scale="5.0">
+        <name>
+          <text>PROCESS_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="5.0"/>
+            <parameter name="mean" value="5.0"/>
+            <parameter name="scale" value="5.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_m2" type="I" t_type="I" role="start_processing" weight="1.0">
+        <name>
+          <text>START_PROCESS_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_process_m2" type="T" t_type="T" role="processing" distribution="expon" a="0.0" b="6.0" mean="6.0" scale="6.0">
+        <name>
+          <text>PROCESS_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="6.0"/>
+            <parameter name="mean" value="6.0"/>
+            <parameter name="scale" value="6.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_asm" type="I" t_type="I" role="start_processing" weight="1.0">
+        <name>
+          <text>START_ASSEMBLY</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_assemble" type="T" t_type="T" role="assembly" distribution="expon" a="0.0" b="4.0" mean="4.0" scale="4.0">
+        <name>
+          <text>ASSEMBLE</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="4.0"/>
+            <parameter name="mean" value="4.0"/>
+            <parameter name="scale" value="4.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_fail_m1" type="T" t_type="T" role="failure" distribution="expon" a="0.0" b="100.0" mean="100.0" scale="100.0">
+        <name>
+          <text>FAIL_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="100.0"/>
+            <parameter name="mean" value="100.0"/>
+            <parameter name="scale" value="100.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_fail_m2" type="T" t_type="T" role="failure" distribution="expon" a="0.0" b="100.0" mean="100.0" scale="100.0">
+        <name>
+          <text>FAIL_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="100.0"/>
+            <parameter name="mean" value="100.0"/>
+            <parameter name="scale" value="100.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_fail_asm" type="T" t_type="T" role="failure" distribution="expon" a="0.0" b="120.0" mean="120.0" scale="120.0">
+        <name>
+          <text>FAIL_ASM</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="120.0"/>
+            <parameter name="mean" value="120.0"/>
+            <parameter name="scale" value="120.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_repair_m1" type="I" t_type="I" role="repair_dispatch" weight="1.0">
+        <name>
+          <text>START_REPAIR_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_repair_m1" type="T" t_type="T" role="repair" distribution="expon" a="0.0" b="10.0" mean="10.0" scale="10.0">
+        <name>
+          <text>REPAIR_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="10.0"/>
+            <parameter name="mean" value="10.0"/>
+            <parameter name="scale" value="10.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_repair_m2" type="I" t_type="I" role="repair_dispatch" weight="1.0">
+        <name>
+          <text>START_REPAIR_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_repair_m2" type="T" t_type="T" role="repair" distribution="expon" a="0.0" b="10.0" mean="10.0" scale="10.0">
+        <name>
+          <text>REPAIR_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="10.0"/>
+            <parameter name="mean" value="10.0"/>
+            <parameter name="scale" value="10.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_repair_asm" type="I" t_type="I" role="repair_dispatch" weight="1.0">
+        <name>
+          <text>START_REPAIR_ASM</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_repair_asm" type="T" t_type="T" role="repair" distribution="expon" a="0.0" b="12.0" mean="12.0" scale="12.0">
+        <name>
+          <text>REPAIR_ASM</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="12.0"/>
+            <parameter name="mean" value="12.0"/>
+            <parameter name="scale" value="12.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_pm_interval" type="T" t_type="T" role="pm_interval" distribution="expon" a="0.0" b="48.0" mean="48.0" scale="48.0">
+        <name>
+          <text>PM_INTERVAL_GATE</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="48.0"/>
+            <parameter name="mean" value="48.0"/>
+            <parameter name="scale" value="48.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_select_pm_m1" type="I" t_type="I" role="pm_selection" weight="1.0">
+        <name>
+          <text>SELECT_PM_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_pm_m1" type="I" t_type="I" role="pm_start" weight="1.0">
+        <name>
+          <text>START_PM_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_pm_m1" type="T" t_type="T" role="preventive_maintenance" distribution="expon" a="0.0" b="2.0" mean="2.0" scale="2.0">
+        <name>
+          <text>PM_M1</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="2.0"/>
+            <parameter name="mean" value="2.0"/>
+            <parameter name="scale" value="2.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_select_pm_m2" type="I" t_type="I" role="pm_selection" weight="1.0">
+        <name>
+          <text>SELECT_PM_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_pm_m2" type="I" t_type="I" role="pm_start" weight="1.0">
+        <name>
+          <text>START_PM_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_pm_m2" type="T" t_type="T" role="preventive_maintenance" distribution="expon" a="0.0" b="2.0" mean="2.0" scale="2.0">
+        <name>
+          <text>PM_M2</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="2.0"/>
+            <parameter name="mean" value="2.0"/>
+            <parameter name="scale" value="2.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t_select_pm_asm" type="I" t_type="I" role="pm_selection" weight="1.0">
+        <name>
+          <text>SELECT_PM_ASM</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_start_pm_asm" type="I" t_type="I" role="pm_start" weight="1.0">
+        <name>
+          <text>START_PM_ASM</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>immediate</transitionType>
+          <weight>1.0</weight>
+        </toolspecific>
+      </transition>
+      <transition id="t_pm_asm" type="T" t_type="T" role="preventive_maintenance" distribution="expon" a="0.0" b="3.0" mean="3.0" scale="3.0">
+        <name>
+          <text>PM_ASM</text>
+        </name>
+        <toolspecific tool="PySPN" version="1.0">
+          <transitionType>timed</transitionType>
+          <distribution name="expon">
+            <parameter name="a" value="0.0"/>
+            <parameter name="b" value="3.0"/>
+            <parameter name="mean" value="3.0"/>
+            <parameter name="scale" value="3.0"/>
+          </distribution>
+        </toolspecific>
+      </transition>
+      <arc id="a001" source="p_source_ctrl" target="t_order_arrival"/>
+      <arc id="a002" source="t_order_arrival" target="p_raw_a"/>
+      <arc id="a003" source="t_order_arrival" target="p_raw_b"/>
+      <arc id="a004" source="t_order_arrival" target="p_source_ctrl"/>
+      <arc id="a005" source="p_raw_a" target="t_start_m1"/>
+      <arc id="a006" source="p_m1_up" target="t_start_m1"/>
+      <arc id="a007" source="t_start_m1" target="p_m1_busy"/>
+      <arc id="a008" source="p_m1_busy" target="t_process_m1"/>
+      <arc id="a009" source="t_process_m1" target="p_part_a_buffer"/>
+      <arc id="a010" source="t_process_m1" target="p_m1_up"/>
+      <arc id="a011" source="p_raw_b" target="t_start_m2"/>
+      <arc id="a012" source="p_m2_up" target="t_start_m2"/>
+      <arc id="a013" source="t_start_m2" target="p_m2_busy"/>
+      <arc id="a014" source="p_m2_busy" target="t_process_m2"/>
+      <arc id="a015" source="t_process_m2" target="p_part_b_buffer"/>
+      <arc id="a016" source="t_process_m2" target="p_m2_up"/>
+      <arc id="a017" source="p_part_a_buffer" target="t_start_asm"/>
+      <arc id="a018" source="p_part_b_buffer" target="t_start_asm"/>
+      <arc id="a019" source="p_asm_up" target="t_start_asm"/>
+      <arc id="a020" source="t_start_asm" target="p_asm_busy"/>
+      <arc id="a021" source="p_asm_busy" target="t_assemble"/>
+      <arc id="a022" source="t_assemble" target="p_finished"/>
+      <arc id="a023" source="t_assemble" target="p_asm_up"/>
+      <arc id="a024" source="p_m1_up" target="t_fail_m1"/>
+      <arc id="a025" source="t_fail_m1" target="p_m1_down"/>
+      <arc id="a026" source="p_m2_up" target="t_fail_m2"/>
+      <arc id="a027" source="t_fail_m2" target="p_m2_down"/>
+      <arc id="a028" source="p_asm_up" target="t_fail_asm"/>
+      <arc id="a029" source="t_fail_asm" target="p_asm_down"/>
+      <arc id="a030" source="p_m1_down" target="t_start_repair_m1"/>
+      <arc id="a031" source="p_tech" target="t_start_repair_m1"/>
+      <arc id="a032" source="t_start_repair_m1" target="p_m1_repairing"/>
+      <arc id="a033" source="p_m1_repairing" target="t_repair_m1"/>
+      <arc id="a034" source="t_repair_m1" target="p_m1_up"/>
+      <arc id="a035" source="t_repair_m1" target="p_tech"/>
+      <arc id="a036" source="p_m2_down" target="t_start_repair_m2"/>
+      <arc id="a037" source="p_tech" target="t_start_repair_m2"/>
+      <arc id="a038" source="t_start_repair_m2" target="p_m2_repairing"/>
+      <arc id="a039" source="p_m2_repairing" target="t_repair_m2"/>
+      <arc id="a040" source="t_repair_m2" target="p_m2_up"/>
+      <arc id="a041" source="t_repair_m2" target="p_tech"/>
+      <arc id="a042" source="p_asm_down" target="t_start_repair_asm"/>
+      <arc id="a043" source="p_tech" target="t_start_repair_asm"/>
+      <arc id="a044" source="t_start_repair_asm" target="p_asm_repairing"/>
+      <arc id="a045" source="p_asm_repairing" target="t_repair_asm"/>
+      <arc id="a046" source="t_repair_asm" target="p_asm_up"/>
+      <arc id="a047" source="t_repair_asm" target="p_tech"/>
+      <arc id="a048" source="p_pm_ctrl" target="t_pm_interval"/>
+      <arc id="a049" source="t_pm_interval" target="p_pm_due"/>
+      <arc id="a050" source="t_pm_interval" target="p_pm_ctrl"/>
+      <arc id="a051" source="p_pm_due" target="t_select_pm_m1"/>
+      <arc id="a052" source="t_select_pm_m1" target="p_m1_pm_request"/>
+      <arc id="a053" source="p_m1_pm_request" target="t_start_pm_m1"/>
+      <arc id="a054" source="p_m1_up" target="t_start_pm_m1"/>
+      <arc id="a055" source="p_tech" target="t_start_pm_m1"/>
+      <arc id="a056" source="t_start_pm_m1" target="p_m1_pm_busy"/>
+      <arc id="a057" source="p_m1_pm_busy" target="t_pm_m1"/>
+      <arc id="a058" source="t_pm_m1" target="p_m1_up"/>
+      <arc id="a059" source="t_pm_m1" target="p_tech"/>
+      <arc id="a060" source="p_pm_due" target="t_select_pm_m2"/>
+      <arc id="a061" source="t_select_pm_m2" target="p_m2_pm_request"/>
+      <arc id="a062" source="p_m2_pm_request" target="t_start_pm_m2"/>
+      <arc id="a063" source="p_m2_up" target="t_start_pm_m2"/>
+      <arc id="a064" source="p_tech" target="t_start_pm_m2"/>
+      <arc id="a065" source="t_start_pm_m2" target="p_m2_pm_busy"/>
+      <arc id="a066" source="p_m2_pm_busy" target="t_pm_m2"/>
+      <arc id="a067" source="t_pm_m2" target="p_m2_up"/>
+      <arc id="a068" source="t_pm_m2" target="p_tech"/>
+      <arc id="a069" source="p_pm_due" target="t_select_pm_asm"/>
+      <arc id="a070" source="t_select_pm_asm" target="p_asm_pm_request"/>
+      <arc id="a071" source="p_asm_pm_request" target="t_start_pm_asm"/>
+      <arc id="a072" source="p_asm_up" target="t_start_pm_asm"/>
+      <arc id="a073" source="p_tech" target="t_start_pm_asm"/>
+      <arc id="a074" source="t_start_pm_asm" target="p_asm_pm_busy"/>
+      <arc id="a075" source="p_asm_pm_busy" target="t_pm_asm"/>
+      <arc id="a076" source="t_pm_asm" target="p_asm_up"/>
+      <arc id="a077" source="t_pm_asm" target="p_tech"/>
+    </page>
+  </net>
+</pnml>

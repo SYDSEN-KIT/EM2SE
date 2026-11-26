@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Written on every run: the PySPN protocol of the last replication,
+# the files of the web app, and the output of reproduce_paper.py
+output/
+streamlit_output/
+runs/

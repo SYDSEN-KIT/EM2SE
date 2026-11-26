@@ -1,0 +1,93 @@
+{
+  "decision_problem": {
+    "name": "generated_experiment",
+    "description": "",
+    "goal": "compare_candidate_configurations",
+    "objective_type": "weighted_kpi"
+  },
+  "kpis": [
+    {
+      "name": "final_tokens_in_Finished products",
+      "source": "Finished products",
+      "source_type": "place",
+      "aggregation": "final_marking",
+      "direction": "maximize",
+      "weight": 0.5,
+      "selected": true
+    },
+    {
+      "name": "time_in_Machine 1 down",
+      "source": "Machine 1 down",
+      "source_type": "place",
+      "aggregation": "time_in_state",
+      "direction": "minimize",
+      "weight": 0.2,
+      "selected": true
+    },
+    {
+      "name": "time_in_Machine 2 down",
+      "source": "Machine 2 down",
+      "source_type": "place",
+      "aggregation": "time_in_state",
+      "direction": "minimize",
+      "weight": 0.2,
+      "selected": true
+    },
+    {
+      "name": "average_tokens_in_Intermediate buffer",
+      "source": "Intermediate buffer",
+      "source_type": "place",
+      "aggregation": "time_average_marking",
+      "direction": "minimize",
+      "weight": 0.1,
+      "selected": true
+    }
+  ],
+  "decision_variables": [
+    {
+      "name": "Technician available_capacity",
+      "source": "Technician available",
+      "source_type": "place",
+      "variable_type": "integer",
+      "selected": true,
+      "selected_values": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "parameter_of_Machine 1 failure",
+      "source": "Machine 1 failure",
+      "source_type": "transition",
+      "variable_type": "stochastic_parameter",
+      "selected": true,
+      "alternative_values": [
+        {
+          "type": "expon",
+          "a": 0.0,
+          "b": 48.0,
+          "c": 0.0
+        },
+        {
+          "type": "expon",
+          "a": 0.0,
+          "b": 96.0,
+          "c": 0.0
+        }
+      ]
+    }
+  ],
+  "constraints": [],
+  "experiment_settings": {
+    "horizon": 168.0,
+    "time_unit": "hours",
+    "warm_up": 0.0,
+    "replications": 30,
+    "confidence_level": 0.95,
+    "seed_strategy": "common_random_numbers"
+  },
+  "evaluation": {
+    "ranking_method": "weighted_score",
+    "normalize_kpis": true
+  }
+}

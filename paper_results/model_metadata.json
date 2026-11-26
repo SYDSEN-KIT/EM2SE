@@ -1,0 +1,387 @@
+{
+  "places": [
+    {
+      "id": "p1",
+      "label": "Raw part buffer",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p2",
+      "label": "Machine 1 standby",
+      "initial_tokens": 1,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "id": "p3",
+      "label": "Machine 1 processing",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "id": "p4",
+      "label": "Machine 1 down",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_downtime_state"
+    },
+    {
+      "id": "p5",
+      "label": "Intermediate buffer",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p6",
+      "label": "Machine 2 standby",
+      "initial_tokens": 1,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "id": "p7",
+      "label": "Machine 2 processing",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "id": "p8",
+      "label": "Machine 2 down",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_downtime_state"
+    },
+    {
+      "id": "p9",
+      "label": "Technician available",
+      "initial_tokens": 1,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "id": "p10",
+      "label": "Technician repairing Machine 1",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "id": "p11",
+      "label": "Technician repairing Machine 2",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "id": "p12",
+      "label": "Finished products",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_output_kpi"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T1",
+      "name": "Part arrival",
+      "type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_arrival_transition"
+    },
+    {
+      "id": "T2",
+      "name": "Start Machine 1 processing",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "T3",
+      "name": "Machine 1 processing completes",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.35,
+        "b": 1.0,
+        "c": 2.0
+      },
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "id": "T4",
+      "name": "Machine 1 failure",
+      "type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 48.0,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_failure_transition"
+    },
+    {
+      "id": "T5",
+      "name": "Start repair Machine 1",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_repair_transition"
+    },
+    {
+      "id": "T6",
+      "name": "Repair Machine 1 completes",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.33,
+        "b": 2.0,
+        "c": 6.0
+      },
+      "inferred_role": "candidate_repair_transition"
+    },
+    {
+      "id": "T7",
+      "name": "Start Machine 2 processing",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "T8",
+      "name": "Machine 2 processing completes",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.4,
+        "b": 1.0,
+        "c": 2.0
+      },
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "id": "T9",
+      "name": "Machine 2 failure",
+      "type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 60.0,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_failure_transition"
+    },
+    {
+      "id": "T10",
+      "name": "Start repair Machine 2",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "inferred_role": "candidate_repair_transition"
+    },
+    {
+      "id": "T11",
+      "name": "Repair Machine 2 completes",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.29,
+        "b": 3.0,
+        "c": 7.0
+      },
+      "inferred_role": "candidate_repair_transition"
+    }
+  ],
+  "arcs": [
+    {
+      "source": "T1",
+      "target": "p1",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p1",
+      "target": "T2",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p2",
+      "target": "T2",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T2",
+      "target": "p3",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p3",
+      "target": "T3",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T3",
+      "target": "p2",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "T3",
+      "target": "p5",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p3",
+      "target": "T4",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T4",
+      "target": "p4",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p4",
+      "target": "T5",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p9",
+      "target": "T5",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T5",
+      "target": "p10",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p10",
+      "target": "T6",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T6",
+      "target": "p2",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "T6",
+      "target": "p9",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p5",
+      "target": "T7",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p6",
+      "target": "T7",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T7",
+      "target": "p7",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p7",
+      "target": "T8",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T8",
+      "target": "p6",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "T8",
+      "target": "p12",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p7",
+      "target": "T9",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T9",
+      "target": "p8",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p8",
+      "target": "T10",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p9",
+      "target": "T10",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T10",
+      "target": "p11",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p11",
+      "target": "T11",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "T11",
+      "target": "p6",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "T11",
+      "target": "p9",
+      "type": "output",
+      "multiplicity": 1
+    }
+  ],
+  "warnings": []
+}

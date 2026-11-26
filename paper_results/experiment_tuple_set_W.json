@@ -1,0 +1,521 @@
+{
+  "decision_problem": {
+    "name": "generated_experiment",
+    "description": "",
+    "goal": "compare_candidate_configurations",
+    "objective_type": "weighted_kpi"
+  },
+  "number_of_candidates": 4,
+  "number_of_replications_per_candidate": 30,
+  "total_simulation_runs": 120,
+  "experiment_tuples": [
+    {
+      "tuple_id": "w_candidate_001",
+      "model_reference": "parsed_pnml_model",
+      "candidate": {
+        "candidate_id": "candidate_001",
+        "candidate_name": "Technician available=1 | Machine 1 failure_dist_alt1_expon_a-0.0_b-48.0_c-0.0",
+        "changes": {
+          "place_tokens": {
+            "Technician available": 1
+          },
+          "transition_distributions": {
+            "Machine 1 failure": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 48.0,
+              "c": 0.0
+            }
+          }
+        },
+        "assignments": [
+          {
+            "variable_name": "Technician available_capacity",
+            "source": "Technician available",
+            "source_type": "place",
+            "variable_type": "integer",
+            "value": 1,
+            "display_value": "1",
+            "alternative_index": 1
+          },
+          {
+            "variable_name": "parameter_of_Machine 1 failure",
+            "source": "Machine 1 failure",
+            "source_type": "transition",
+            "variable_type": "stochastic_parameter",
+            "value": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 48.0,
+              "c": 0.0
+            },
+            "display_value": "alt1_expon_a-0.0_b-48.0_c-0.0",
+            "alternative_index": 1
+          }
+        ]
+      },
+      "simulation_settings": {
+        "horizon": 168.0,
+        "time_unit": "hours",
+        "warm_up": 0.0,
+        "replications": 30,
+        "confidence_level": 0.95,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029
+        ]
+      },
+      "kpis": [
+        {
+          "name": "final_tokens_in_Finished products",
+          "source": "Finished products",
+          "source_type": "place",
+          "aggregation": "final_marking",
+          "direction": "maximize",
+          "weight": 0.5,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 1 down",
+          "source": "Machine 1 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 2 down",
+          "source": "Machine 2 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "average_tokens_in_Intermediate buffer",
+          "source": "Intermediate buffer",
+          "source_type": "place",
+          "aggregation": "time_average_marking",
+          "direction": "minimize",
+          "weight": 0.1,
+          "selected": true
+        }
+      ],
+      "evaluation": {
+        "ranking_method": "weighted_score",
+        "normalize_kpis": true
+      }
+    },
+    {
+      "tuple_id": "w_candidate_002",
+      "model_reference": "parsed_pnml_model",
+      "candidate": {
+        "candidate_id": "candidate_002",
+        "candidate_name": "Technician available=1 | Machine 1 failure_dist_alt2_expon_a-0.0_b-96.0_c-0.0",
+        "changes": {
+          "place_tokens": {
+            "Technician available": 1
+          },
+          "transition_distributions": {
+            "Machine 1 failure": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 96.0,
+              "c": 0.0
+            }
+          }
+        },
+        "assignments": [
+          {
+            "variable_name": "Technician available_capacity",
+            "source": "Technician available",
+            "source_type": "place",
+            "variable_type": "integer",
+            "value": 1,
+            "display_value": "1",
+            "alternative_index": 1
+          },
+          {
+            "variable_name": "parameter_of_Machine 1 failure",
+            "source": "Machine 1 failure",
+            "source_type": "transition",
+            "variable_type": "stochastic_parameter",
+            "value": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 96.0,
+              "c": 0.0
+            },
+            "display_value": "alt2_expon_a-0.0_b-96.0_c-0.0",
+            "alternative_index": 2
+          }
+        ]
+      },
+      "simulation_settings": {
+        "horizon": 168.0,
+        "time_unit": "hours",
+        "warm_up": 0.0,
+        "replications": 30,
+        "confidence_level": 0.95,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029
+        ]
+      },
+      "kpis": [
+        {
+          "name": "final_tokens_in_Finished products",
+          "source": "Finished products",
+          "source_type": "place",
+          "aggregation": "final_marking",
+          "direction": "maximize",
+          "weight": 0.5,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 1 down",
+          "source": "Machine 1 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 2 down",
+          "source": "Machine 2 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "average_tokens_in_Intermediate buffer",
+          "source": "Intermediate buffer",
+          "source_type": "place",
+          "aggregation": "time_average_marking",
+          "direction": "minimize",
+          "weight": 0.1,
+          "selected": true
+        }
+      ],
+      "evaluation": {
+        "ranking_method": "weighted_score",
+        "normalize_kpis": true
+      }
+    },
+    {
+      "tuple_id": "w_candidate_003",
+      "model_reference": "parsed_pnml_model",
+      "candidate": {
+        "candidate_id": "candidate_003",
+        "candidate_name": "Technician available=2 | Machine 1 failure_dist_alt1_expon_a-0.0_b-48.0_c-0.0",
+        "changes": {
+          "place_tokens": {
+            "Technician available": 2
+          },
+          "transition_distributions": {
+            "Machine 1 failure": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 48.0,
+              "c": 0.0
+            }
+          }
+        },
+        "assignments": [
+          {
+            "variable_name": "Technician available_capacity",
+            "source": "Technician available",
+            "source_type": "place",
+            "variable_type": "integer",
+            "value": 2,
+            "display_value": "2",
+            "alternative_index": 2
+          },
+          {
+            "variable_name": "parameter_of_Machine 1 failure",
+            "source": "Machine 1 failure",
+            "source_type": "transition",
+            "variable_type": "stochastic_parameter",
+            "value": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 48.0,
+              "c": 0.0
+            },
+            "display_value": "alt1_expon_a-0.0_b-48.0_c-0.0",
+            "alternative_index": 1
+          }
+        ]
+      },
+      "simulation_settings": {
+        "horizon": 168.0,
+        "time_unit": "hours",
+        "warm_up": 0.0,
+        "replications": 30,
+        "confidence_level": 0.95,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029
+        ]
+      },
+      "kpis": [
+        {
+          "name": "final_tokens_in_Finished products",
+          "source": "Finished products",
+          "source_type": "place",
+          "aggregation": "final_marking",
+          "direction": "maximize",
+          "weight": 0.5,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 1 down",
+          "source": "Machine 1 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 2 down",
+          "source": "Machine 2 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "average_tokens_in_Intermediate buffer",
+          "source": "Intermediate buffer",
+          "source_type": "place",
+          "aggregation": "time_average_marking",
+          "direction": "minimize",
+          "weight": 0.1,
+          "selected": true
+        }
+      ],
+      "evaluation": {
+        "ranking_method": "weighted_score",
+        "normalize_kpis": true
+      }
+    },
+    {
+      "tuple_id": "w_candidate_004",
+      "model_reference": "parsed_pnml_model",
+      "candidate": {
+        "candidate_id": "candidate_004",
+        "candidate_name": "Technician available=2 | Machine 1 failure_dist_alt2_expon_a-0.0_b-96.0_c-0.0",
+        "changes": {
+          "place_tokens": {
+            "Technician available": 2
+          },
+          "transition_distributions": {
+            "Machine 1 failure": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 96.0,
+              "c": 0.0
+            }
+          }
+        },
+        "assignments": [
+          {
+            "variable_name": "Technician available_capacity",
+            "source": "Technician available",
+            "source_type": "place",
+            "variable_type": "integer",
+            "value": 2,
+            "display_value": "2",
+            "alternative_index": 2
+          },
+          {
+            "variable_name": "parameter_of_Machine 1 failure",
+            "source": "Machine 1 failure",
+            "source_type": "transition",
+            "variable_type": "stochastic_parameter",
+            "value": {
+              "type": "expon",
+              "a": 0.0,
+              "b": 96.0,
+              "c": 0.0
+            },
+            "display_value": "alt2_expon_a-0.0_b-96.0_c-0.0",
+            "alternative_index": 2
+          }
+        ]
+      },
+      "simulation_settings": {
+        "horizon": 168.0,
+        "time_unit": "hours",
+        "warm_up": 0.0,
+        "replications": 30,
+        "confidence_level": 0.95,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029
+        ]
+      },
+      "kpis": [
+        {
+          "name": "final_tokens_in_Finished products",
+          "source": "Finished products",
+          "source_type": "place",
+          "aggregation": "final_marking",
+          "direction": "maximize",
+          "weight": 0.5,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 1 down",
+          "source": "Machine 1 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "time_in_Machine 2 down",
+          "source": "Machine 2 down",
+          "source_type": "place",
+          "aggregation": "time_in_state",
+          "direction": "minimize",
+          "weight": 0.2,
+          "selected": true
+        },
+        {
+          "name": "average_tokens_in_Intermediate buffer",
+          "source": "Intermediate buffer",
+          "source_type": "place",
+          "aggregation": "time_average_marking",
+          "direction": "minimize",
+          "weight": 0.1,
+          "selected": true
+        }
+      ],
+      "evaluation": {
+        "ranking_method": "weighted_score",
+        "normalize_kpis": true
+      }
+    }
+  ]
+}

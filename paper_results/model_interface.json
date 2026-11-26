@@ -1,0 +1,540 @@
+{
+  "candidate_kpis": [
+    {
+      "name": "average_tokens_in_Raw part buffer",
+      "source_type": "place",
+      "source": "Raw part buffer",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "time_in_Machine 1 standby",
+      "source_type": "place",
+      "source": "Machine 1 standby",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests an idle or available resource state."
+    },
+    {
+      "name": "time_in_Machine 1 processing",
+      "source_type": "place",
+      "source": "Machine 1 processing",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests a processing, busy, inspection, repair, or production state."
+    },
+    {
+      "name": "time_in_Machine 1 down",
+      "source_type": "place",
+      "source": "Machine 1 down",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests downtime, failure, or unavailable state."
+    },
+    {
+      "name": "average_tokens_in_Intermediate buffer",
+      "source_type": "place",
+      "source": "Intermediate buffer",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "time_in_Machine 2 standby",
+      "source_type": "place",
+      "source": "Machine 2 standby",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests an idle or available resource state."
+    },
+    {
+      "name": "time_in_Machine 2 processing",
+      "source_type": "place",
+      "source": "Machine 2 processing",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests a processing, busy, inspection, repair, or production state."
+    },
+    {
+      "name": "time_in_Machine 2 down",
+      "source_type": "place",
+      "source": "Machine 2 down",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests downtime, failure, or unavailable state."
+    },
+    {
+      "name": "time_in_Technician available",
+      "source_type": "place",
+      "source": "Technician available",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests an idle or available resource state."
+    },
+    {
+      "name": "time_in_Technician repairing Machine 1",
+      "source_type": "place",
+      "source": "Technician repairing Machine 1",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests a processing, busy, inspection, repair, or production state."
+    },
+    {
+      "name": "time_in_Technician repairing Machine 2",
+      "source_type": "place",
+      "source": "Technician repairing Machine 2",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests a processing, busy, inspection, repair, or production state."
+    },
+    {
+      "name": "final_tokens_in_Finished products",
+      "source_type": "place",
+      "source": "Finished products",
+      "suggested_aggregation": "final_marking",
+      "suggested_direction": "maximize",
+      "reason": "Place name suggests completed or finished output."
+    },
+    {
+      "name": "count_Part arrival",
+      "source_type": "transition",
+      "source": "Part arrival",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "context-dependent",
+      "reason": "Transition name suggests arrivals or demand entering the system."
+    },
+    {
+      "name": "count_Machine 1 processing completes",
+      "source_type": "transition",
+      "source": "Machine 1 processing completes",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "maximize",
+      "reason": "Transition name suggests completed output or throughput."
+    },
+    {
+      "name": "count_Machine 1 failure",
+      "source_type": "transition",
+      "source": "Machine 1 failure",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "minimize",
+      "reason": "Transition name suggests machine failure or breakdown."
+    },
+    {
+      "name": "count_Start repair Machine 1",
+      "source_type": "transition",
+      "source": "Start repair Machine 1",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "context-dependent",
+      "reason": "Transition name suggests a repair action or repair completion."
+    },
+    {
+      "name": "count_Repair Machine 1 completes",
+      "source_type": "transition",
+      "source": "Repair Machine 1 completes",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "context-dependent",
+      "reason": "Transition name suggests a repair action or repair completion."
+    },
+    {
+      "name": "count_Machine 2 processing completes",
+      "source_type": "transition",
+      "source": "Machine 2 processing completes",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "maximize",
+      "reason": "Transition name suggests completed output or throughput."
+    },
+    {
+      "name": "count_Machine 2 failure",
+      "source_type": "transition",
+      "source": "Machine 2 failure",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "minimize",
+      "reason": "Transition name suggests machine failure or breakdown."
+    },
+    {
+      "name": "count_Start repair Machine 2",
+      "source_type": "transition",
+      "source": "Start repair Machine 2",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "context-dependent",
+      "reason": "Transition name suggests a repair action or repair completion."
+    },
+    {
+      "name": "count_Repair Machine 2 completes",
+      "source_type": "transition",
+      "source": "Repair Machine 2 completes",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "context-dependent",
+      "reason": "Transition name suggests a repair action or repair completion."
+    }
+  ],
+  "candidate_decision_variables": [
+    {
+      "name": "Machine 1 standby_capacity",
+      "source_type": "place",
+      "source": "Machine 1 standby",
+      "variable_type": "integer",
+      "current_value": 1,
+      "suggested_values": [
+        1,
+        2
+      ],
+      "reason": "Place name suggests a configurable resource capacity."
+    },
+    {
+      "name": "Machine 2 standby_capacity",
+      "source_type": "place",
+      "source": "Machine 2 standby",
+      "variable_type": "integer",
+      "current_value": 1,
+      "suggested_values": [
+        1,
+        2
+      ],
+      "reason": "Place name suggests a configurable resource capacity."
+    },
+    {
+      "name": "Technician available_capacity",
+      "source_type": "place",
+      "source": "Technician available",
+      "variable_type": "integer",
+      "current_value": 1,
+      "suggested_values": [
+        1,
+        2
+      ],
+      "reason": "Place name suggests a configurable resource capacity."
+    },
+    {
+      "name": "parameter_of_Part arrival",
+      "source_type": "transition",
+      "source": "Part arrival",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Machine 1 processing completes",
+      "source_type": "transition",
+      "source": "Machine 1 processing completes",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.35,
+        "b": 1.0,
+        "c": 2.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Machine 1 failure",
+      "source_type": "transition",
+      "source": "Machine 1 failure",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 48.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Repair Machine 1 completes",
+      "source_type": "transition",
+      "source": "Repair Machine 1 completes",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.33,
+        "b": 2.0,
+        "c": 6.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Machine 2 processing completes",
+      "source_type": "transition",
+      "source": "Machine 2 processing completes",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.4,
+        "b": 1.0,
+        "c": 2.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Machine 2 failure",
+      "source_type": "transition",
+      "source": "Machine 2 failure",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 60.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Repair Machine 2 completes",
+      "source_type": "transition",
+      "source": "Repair Machine 2 completes",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.29,
+        "b": 3.0,
+        "c": 7.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    }
+  ],
+  "candidate_resources": [
+    {
+      "name": "Machine 1 standby",
+      "source_type": "place",
+      "initial_capacity": 1
+    },
+    {
+      "name": "Machine 2 standby",
+      "source_type": "place",
+      "initial_capacity": 1
+    },
+    {
+      "name": "Technician available",
+      "source_type": "place",
+      "initial_capacity": 1
+    }
+  ],
+  "candidate_states": [
+    {
+      "name": "Raw part buffer",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Machine 1 standby",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "name": "Machine 1 processing",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "name": "Machine 1 down",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_downtime_state"
+    },
+    {
+      "name": "Intermediate buffer",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Machine 2 standby",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "name": "Machine 2 processing",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "name": "Machine 2 down",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_downtime_state"
+    },
+    {
+      "name": "Technician available",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "name": "Technician repairing Machine 1",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "name": "Technician repairing Machine 2",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "name": "Finished products",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "inferred_role": "candidate_output_kpi"
+    }
+  ],
+  "candidate_events": [
+    {
+      "name": "Part arrival",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_arrival_transition"
+    },
+    {
+      "name": "Start Machine 1 processing",
+      "source_type": "transition",
+      "transition_type": "I",
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Machine 1 processing completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "name": "Machine 1 failure",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_failure_transition"
+    },
+    {
+      "name": "Start repair Machine 1",
+      "source_type": "transition",
+      "transition_type": "I",
+      "inferred_role": "candidate_repair_transition"
+    },
+    {
+      "name": "Repair Machine 1 completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_repair_transition"
+    },
+    {
+      "name": "Start Machine 2 processing",
+      "source_type": "transition",
+      "transition_type": "I",
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Machine 2 processing completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "name": "Machine 2 failure",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_failure_transition"
+    },
+    {
+      "name": "Start repair Machine 2",
+      "source_type": "transition",
+      "transition_type": "I",
+      "inferred_role": "candidate_repair_transition"
+    },
+    {
+      "name": "Repair Machine 2 completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "inferred_role": "candidate_repair_transition"
+    }
+  ],
+  "stochastic_parameters": [
+    {
+      "name": "Part arrival",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 1.5,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Machine 1 processing completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.35,
+        "b": 1.0,
+        "c": 2.0
+      }
+    },
+    {
+      "name": "Machine 1 failure",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 48.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Repair Machine 1 completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.33,
+        "b": 2.0,
+        "c": 6.0
+      }
+    },
+    {
+      "name": "Machine 2 processing completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.4,
+        "b": 1.0,
+        "c": 2.0
+      }
+    },
+    {
+      "name": "Machine 2 failure",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 60.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Repair Machine 2 completes",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.29,
+        "b": 3.0,
+        "c": 7.0
+      }
+    }
+  ],
+  "warnings": []
+}
